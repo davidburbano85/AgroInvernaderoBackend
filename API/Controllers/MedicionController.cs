@@ -101,10 +101,11 @@ namespace invernaderoInteligenteBackend.API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<MedicionRespuestaDto>>> ObtenerTodasLasMediciones()
+        public async Task<ActionResult<IEnumerable<MedicionRespuestaDto>>> ObtenerTodasLasMediciones(
+            [FromQuery]Guid token)
         {
             IEnumerable<MedicionRespuestaDto> mediciones =
-                await _medicionServicio.ObtenerTodasLasMedicionesAsync();
+                await _medicionServicio.ObtenerTodasLasMedicionesAsync(token);
 
             return Ok(mediciones);
         }

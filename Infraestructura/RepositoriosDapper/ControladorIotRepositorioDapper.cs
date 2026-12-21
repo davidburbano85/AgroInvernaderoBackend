@@ -170,7 +170,30 @@ namespace invernaderoInteligenteBackend.Infraestructura.RepositoriosDapper
             return controlador;
         }
 
+        public async Task<bool> ExisteControladorDelUsuarioAsync(long controladorId,Guid usuarioId)
+                {
+                    const string sql = """
+                        SELECT EXISTS
+                        (
+                            SELECT 1
+                            FROM public.controlador_iot c
+                            INNER JOIN public.invernaderos inv
+                                ON inv.id = c.invernadero_id
+                            WHERE c.id = @ControladorId
+                              AND inv.usuario_id = @UsuarioId
+                        );
+                        """;
 
+                        return await _unitOfWork.Connection.ExecuteScalarAsync<bool>(
+                            sql,
+                            new
+                            {
+                                ControladorId = controladorId,
+                                UsuarioId = usuarioId
+                            },
+                            _unitOfWork.Transaction
+                        );
+         }
 
     }
 }

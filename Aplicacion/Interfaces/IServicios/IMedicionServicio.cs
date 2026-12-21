@@ -22,7 +22,7 @@ namespace invernaderoInteligenteBackend.Aplicacion.Interfaces.IServicios
             DateTime fechaInicio,
             DateTime fechaFin);
 
-        Task<IEnumerable<MedicionRespuestaDto>> ObtenerTodasLasMedicionesAsync();
+        Task<IEnumerable<MedicionRespuestaDto>> ObtenerTodasLasMedicionesAsync( Guid token);
         Task <long> CrearMedicionIotAsync(CrearMedicionDto dto);
     }
 

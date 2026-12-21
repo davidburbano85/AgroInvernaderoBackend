@@ -222,12 +222,16 @@ namespace invernaderoInteligenteBackend.Aplicacion.Servicios.ServiciosDto
                 Activo = medicion.Activo
             });
         }
-        public async Task<IEnumerable<MedicionRespuestaDto>> ObtenerTodasLasMedicionesAsync()
+        public async Task<IEnumerable<MedicionRespuestaDto>> ObtenerTodasLasMedicionesAsync( Guid token)
         {
             Guid usuarioId = _usuarioContext.ObtenerAuthUserId();
-
+            ControladorIot controlador = await _controladorIotRepositorio.ObtenerControladorPorToken(token);
+            bool controladorValido=await _controladorIotRepositorio.ExisteControladorDelUsuarioAsync(controlador.Id, usuarioId);
+            if(!controladorValido)
+                throw new UnauthorizedAccessException("El controlador no pertenece al usuario.");
             IEnumerable<Medicion> mediciones =
-                await _medicionRepositorio.ObtenerTodasLasMedicionesAsync(usuarioId);
+                await _medicionRepositorio.ObtenerTodasLasMedicionesAsync(usuarioId, controlador.Id);
+        
 
             return mediciones.Select(medicion => new MedicionRespuestaDto
             {

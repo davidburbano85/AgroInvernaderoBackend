@@ -12,6 +12,8 @@ namespace invernaderoInteligenteBackend.Aplicacion.Interfaces.IRepositorios
         Task<bool> ReactivarLogicoControladorIotAsync(long id);
         Task<bool> ExisteControladorPorInvernaderoAsync(long invernaderoId);
         Task<ControladorIot> ObtenerControladorPorToken(Guid token);
+        Task<bool> ExisteControladorDelUsuarioAsync(long controladorId, Guid usuarioId);
+
 
 
     }

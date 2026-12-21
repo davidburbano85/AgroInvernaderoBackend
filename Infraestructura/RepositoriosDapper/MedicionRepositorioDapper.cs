@@ -157,10 +157,7 @@ namespace invernaderoInteligenteBackend.Infraestructura.RepositoriosDapper
         }
 
         public async Task<IEnumerable<Medicion>> ObtenerMedicionPorRangoFechasAsync(
-            long instrumentoId,
-            DateTime fechaInicio,
-            DateTime fechaFin,
-            Guid usuarioId)
+            long instrumentoId,DateTime fechaInicio,DateTime fechaFin,Guid usuarioId)
         {
             const string sql = """
                 SELECT
@@ -215,7 +212,7 @@ namespace invernaderoInteligenteBackend.Infraestructura.RepositoriosDapper
                 _unitOfWork.Transaction
             );
         }
-        public async Task<IEnumerable<Medicion>> ObtenerTodasLasMedicionesAsync(Guid usuarioId)
+        public async Task<IEnumerable<Medicion>> ObtenerTodasLasMedicionesAsync(Guid usuarioId, long controladorId)
         {
             const string sql = """
                 SELECT
@@ -235,6 +232,7 @@ namespace invernaderoInteligenteBackend.Infraestructura.RepositoriosDapper
                 INNER JOIN public.invernaderos inv
                     ON inv.id = c.invernadero_id
                 WHERE inv.usuario_id = @UsuarioId
+                AND c.id = @ControladorId
                 ORDER BY m.fecha_hora DESC;
                 """;
 
@@ -242,7 +240,8 @@ namespace invernaderoInteligenteBackend.Infraestructura.RepositoriosDapper
                 sql,
                 new
                 {
-                    UsuarioId = usuarioId
+                    UsuarioId = usuarioId,
+                    ControladorId= controladorId
                 },
                 _unitOfWork.Transaction
             );
