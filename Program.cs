@@ -244,7 +244,8 @@ builder.Services.AddCors(options =>
         policy.WithOrigins(
             "http://localhost:4200",
             "http://127.0.0.1:4200",
-            "https://smartgreenhouse-ecsp.onrender.com"
+            "https://smartgreenhouse-ecsp.onrender.com",
+            "https://iainvernadero.onrender.com"
 
             )
               .AllowAnyHeader()
